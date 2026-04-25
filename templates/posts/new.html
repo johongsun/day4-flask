@@ -43,14 +43,14 @@
     <div class="mb-6 border border-error text-error px-4 py-3 text-sm">{{ error_message }}</div>
   {% endif %}
 
-  <form method="post" action="{{ url_for('post_create') }}">
+  <form method="post" action="{{ form_action if form_action else url_for('post_create') }}">
     <section class="mb-12">
       <div class="mb-6">
         <label class="text-xs uppercase tracking-widest text-[#4c4540] mb-2 block">Draft Entry</label>
-        <input name="title" class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary py-4 text-5xl leading-tight" placeholder="제목을 입력하세요" type="text"/>
+        <input name="title" class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary py-4 text-5xl leading-tight" placeholder="제목을 입력하세요" type="text" value="{{ post['title'] if post else '' }}"/>
       </div>
       <div class="mt-6">
-        <textarea name="content" class="w-full bg-transparent border-0 focus:ring-0 text-xl leading-relaxed resize-none p-0 min-h-[400px]" placeholder="내용을 입력하세요" rows="15"></textarea>
+        <textarea name="content" class="w-full bg-transparent border-0 focus:ring-0 text-xl leading-relaxed resize-none p-0 min-h-[400px]" placeholder="내용을 입력하세요" rows="15">{{ post['content'] if post else '' }}</textarea>
       </div>
     </section>
 

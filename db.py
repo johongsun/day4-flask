@@ -50,3 +50,20 @@ def get_post(post_id, db_path=None):
             (post_id,),
         )
         return cursor.fetchone()
+
+
+def update_post(post_id, title, content, db_path=None):
+    with get_connection(db_path) as conn:
+        cursor = conn.execute(
+            "UPDATE posts SET title = ?, content = ? WHERE id = ?",
+            (title, content, post_id),
+        )
+        conn.commit()
+        return cursor.rowcount
+
+
+def delete_post(post_id, db_path=None):
+    with get_connection(db_path) as conn:
+        cursor = conn.execute("DELETE FROM posts WHERE id = ?", (post_id,))
+        conn.commit()
+        return cursor.rowcount
