@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Work+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#eeddca",
+                    "on-error": "#ffffff",
+                    "secondary-fixed": "#f1e0cd",
+                    "background": "#fbfbe2",
+                    "surface-tint": "#645d58",
+                    "primary-fixed-dim": "#cec5be",
+                    "on-secondary-fixed": "#231a0f",
+                    "outline": "#7e766f",
+                    "secondary-fixed-dim": "#d5c4b2",
+                    "tertiary-fixed-dim": "#c6c6c9",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#eaead1",
+                    "tertiary": "#2e2f32",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#efefd7",
+                    "inverse-on-surface": "#f2f2d9",
+                    "on-background": "#1b1d0e",
+                    "error-container": "#ffdad6",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "secondary": "#695c4e",
+                    "on-tertiary-fixed-variant": "#46474a",
+                    "on-secondary-fixed-variant": "#504537",
+                    "on-primary-fixed-variant": "#4c4641",
+                    "surface-container-low": "#f5f5dc",
+                    "surface-dim": "#dbdcc3",
+                    "tertiary-container": "#444548",
+                    "on-surface": "#1b1d0e",
+                    "outline-variant": "#cfc5bd",
+                    "on-tertiary-fixed": "#1a1c1e",
+                    "primary": "#332e29",
+                    "surface-bright": "#fbfbe2",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#ebe1da",
+                    "tertiary-fixed": "#e3e2e5",
+                    "surface": "#fbfbe2",
+                    "surface-container-highest": "#e4e4cc",
+                    "on-surface-variant": "#4c4540",
+                    "inverse-primary": "#cec5be",
+                    "on-secondary-container": "#6d6152",
+                    "surface-variant": "#e4e4cc",
+                    "on-primary-fixed": "#1f1b17",
+                    "primary-container": "#4a443f",
+                    "inverse-surface": "#303221",
+                    "on-tertiary-container": "#b3b2b6",
+                    "on-primary-container": "#bab1ab",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-lg": "48px",
+                    "stack-sm": "12px",
+                    "section-padding": "80px",
+                    "container-max-width": "1120px",
+                    "article-max-width": "720px",
+                    "unit": "8px",
+                    "stack-md": "24px",
+                    "gutter": "32px"
+            },
+            "fontFamily": {
+                    "h1": ["Newsreader"],
+                    "label-caps": ["Work Sans"],
+                    "h2": ["Newsreader"],
+                    "h3": ["Newsreader"],
+                    "body-md": ["Work Sans"],
+                    "body-lg": ["Work Sans"]
+            },
+            "fontSize": {
+                    "h1": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "h2": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                    "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-lg": ["20px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fbfbe2; /* background from theme */
+        }
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background-color: #8C7E6E;
+            z-index: 100;
+            width: 35%; /* Representative progress */
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased">
+<div class="progress-bar"></div>
+<!-- TopAppBar -->
+<header class="bg-stone-50 dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800 sticky top-0 z-40">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-[720px] mx-auto">
+<h1 class="text-2xl font-serif font-semibold text-stone-800 dark:text-stone-100 italic tracking-tight">Journal</h1>
+<nav class="hidden md:flex items-center space-x-gutter">
+<a class="text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200 font-label-caps text-label-caps" href="#">Essays</a>
+<a class="text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200 font-label-caps text-label-caps" href="#">Archive</a>
+<a class="text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200 font-label-caps text-label-caps" href="#">About</a>
+</nav>
+<div class="flex items-center space-x-4">
+<span class="material-symbols-outlined text-stone-800 dark:text-stone-100 cursor-pointer opacity-90 active:opacity-100 transition-opacity">search</span>
+<span class="material-symbols-outlined text-stone-800 dark:text-stone-100 cursor-pointer opacity-90 active:opacity-100 transition-opacity">settings</span>
+</div>
+</div>
+</header>
+<main class="max-w-[720px] mx-auto px-gutter py-section-padding min-h-screen">
+<!-- Article Header -->
+<article>
+<header class="mb-stack-lg">
+<div class="flex items-center gap-2 mb-stack-sm text-outline font-label-caps text-label-caps uppercase">
+<span>Digital Slow Living</span>
+<span class="w-1 h-1 bg-outline rounded-full"></span>
+<span>12 Min Read</span>
+</div>
+<h1 class="font-h1 text-h1 text-primary leading-tight mb-stack-md italic">The Art of Intentional Presence in a High-Stimulus World</h1>
+<div class="flex items-center space-x-4 mb-stack-lg pt-4 border-t border-outline-variant">
+<img alt="Author" class="w-12 h-12 rounded-full grayscale" data-alt="Close-up portrait of a thoughtful woman in soft natural lighting, minimalist aesthetic, professional photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDzuA6bK5jFmGOrzdVaIzrtdt-TGOazqAu2l-C4_GcGQlMU-7BBmQkuteoN9Shhcd1yicaA-BaJZnmjE2aIMhf9ig9dbltcX9PHIa-z6RTJ8TpIts15utrIVrUCbWX1H7OurxaujxrYoGQUIlaXm5frlupb0xxMdmTB0znhZo9YzTKD-tVpLhzC2HKk4kHnSvzDtO7wPfS7EvoeA1KE0Ed9z0JuYZitSJ-xirMgc5eHjAVdkT0qjCpd13AzUkTUA7zFQrIBk97_8Nd"/>
+<div>
+<p class="font-label-caps text-label-caps text-primary">Elena Kostic</p>
+<p class="text-stone-500 text-sm">October 24, 2023</p>
+</div>
+</div>
+</header>
+<!-- Hero Image -->
+<div class="mb-stack-lg">
+<img alt="Minimal workspace" class="w-full aspect-[16/9] object-cover rounded-lg" data-alt="Minimalist workspace with a single ceramic cup of coffee, an open notebook, and soft morning sunlight casting long shadows on a light wood table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL2PyNP1BXqMY5G4gHGpt8L_AmzE-rsZQKhGKE5BKp8_BmP-MMTIwn4yGvSYiUl9rV0ciMRvEpGndhmTLGPi8o54yZLteHTgIh--xOxQd4WWMFbPLpEZsk-_FYL9ssa47W1g2LFWtQSN2SUfVgGS46wNElwn6VKJ1une9l8cRnV6GEE-fzyJ5e4_bTUe7oaAk357rbkXIwMuV7Uj5-n71v4gMJC822DFPENH24EwqRnNlr33EgHrpv8v4iWxuPIWgW7JzEPBxgTEgY"/>
+</div>
+<!-- Body Content -->
+<div class="font-body-lg text-body-lg text-primary space-y-stack-md">
+<p>
+                    In an era defined by the frantic pace of digital notifications and the constant demand for our attention, the concept of "Digital Slow Living" emerges not as a rejection of technology, but as a sophisticated recalibration of our relationship with it. It is the practice of choosing depth over breadth, and silence over noise.
+                </p>
+<p>
+                    When we step back from the infinite scroll, we rediscover the texture of our own thoughts. The warmth of a morning sunbeam on a physical page, the weight of a fountain pen against cotton paper—these are the sensory anchors that ground us in the present.
+                </p>
+<h2 class="font-h2 text-h2 text-primary pt-stack-md pb-stack-sm">The Architecture of Silence</h2>
+<p>
+                    Architecting silence in a digital environment requires intentionality. It means designing spaces—both physical and virtual—that prioritize focus. Our interfaces should reflect this need, moving away from high-contrast stimulation toward tonal harmony and generous whitespace. 
+                </p>
+<blockquote class="border-l-2 border-primary pl-gutter py-stack-sm italic text-stone-600 my-stack-lg">
+                    "True productivity is not about doing more; it's about doing what matters with the entirety of our soul."
+                </blockquote>
+<p>
+                    As we navigate this landscape, we must ask ourselves: does this interaction nourish or deplete? By prioritizing long-form reading and intellectual depth, we cultivate a mind that is capable of original thought rather than mere reaction.
+                </p>
+</div>
+<!-- Tags -->
+<div class="flex flex-wrap gap-2 mt-stack-lg pt-stack-md border-t border-outline-variant">
+<span class="bg-secondary-fixed text-on-secondary-fixed font-label-caps text-[10px] px-3 py-1 rounded-full">PHILOSOPHY</span>
+<span class="bg-secondary-fixed text-on-secondary-fixed font-label-caps text-[10px] px-3 py-1 rounded-full">MINIMALISM</span>
+<span class="bg-secondary-fixed text-on-secondary-fixed font-label-caps text-[10px] px-3 py-1 rounded-full">WELLBEING</span>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 mt-section-padding mb-stack-lg">
+<div class="flex items-center gap-4 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-6 py-3 border border-outline text-primary font-label-caps text-label-caps hover:bg-surface-container-low transition-colors duration-300">
+                        수정
+                    </button>
+<button class="flex-1 sm:flex-none px-6 py-3 border border-error text-error font-label-caps text-label-caps hover:bg-error-container/20 transition-colors duration-300">
+                        삭제
+                    </button>
+</div>
+<button class="w-full sm:w-auto px-10 py-3 bg-primary-container text-surface-container-low font-label-caps text-label-caps hover:opacity-90 transition-opacity">
+                    목록으로
+                </button>
+</div>
+</article>
+</main>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center py-3 px-4 md:hidden bg-stone-50/95 dark:bg-stone-900/95 backdrop-blur-sm border-t border-stone-200 dark:border-stone-800 z-50">
+<div class="flex flex-col items-center justify-center text-stone-900 dark:text-white font-bold scale-95 active:scale-100 transition-transform duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+<span class="text-[11px] font-sans uppercase tracking-widest font-medium">Read</span>
+</div>
+<div class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 scale-95 active:scale-100 transition-transform duration-200">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="text-[11px] font-sans uppercase tracking-widest font-medium">Write</span>
+</div>
+<div class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 scale-95 active:scale-100 transition-transform duration-200">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="text-[11px] font-sans uppercase tracking-widest font-medium">Saved</span>
+</div>
+</nav>
+<footer class="bg-surface-container-low py-stack-lg mt-section-padding">
+<div class="max-w-[720px] mx-auto px-gutter text-center">
+<p class="font-h3 text-h3 text-stone-400 italic mb-stack-sm">Journal</p>
+<p class="font-label-caps text-[10px] text-stone-500 tracking-widest">© 2023 CURATED THOUGHTS. ALL RIGHTS RESERVED.</p>
+</div>
+</footer>
+</body></html>
