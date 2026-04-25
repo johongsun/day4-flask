@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Journal - Digital Slow Living</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            background: "#fbfbe2",
+            primary: "#332e29",
+            secondary: "#695c4e",
+            outline: "#7e766f",
+            "surface-container-low": "#f5f5dc",
+            "secondary-container": "#eeddca",
+            "on-surface-variant": "#4c4540"
+          },
+          spacing: {
+            "stack-lg": "48px",
+            "stack-sm": "12px",
+            "gutter": "32px"
+          },
+          fontFamily: {
+            h1: ["Newsreader"],
+            h3: ["Newsreader"],
+            body: ["Work Sans"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    body { background-color: #fbfbe2; color: #1b1d0e; }
+  </style>
+</head>
+<body class="min-h-screen font-body">
+<header class="fixed top-0 left-0 w-full z-50 bg-stone-50 border-b border-stone-200">
+  <div class="flex justify-between items-center w-full px-6 py-4 max-w-[720px] mx-auto">
+    <h1 class="text-2xl font-serif font-semibold text-stone-800 italic tracking-tight">Journal</h1>
+    <nav class="hidden md:flex gap-8 items-center">
+      <a class="text-stone-900 font-bold border-b-2 border-stone-800 pb-1" href="{{ url_for('posts_list') }}">Essays</a>
+      <a class="text-stone-500" href="{{ url_for('post_new') }}">Write</a>
+    </nav>
+  </div>
+</header>
+
+<main class="pt-[100px] pb-32 px-8 max-w-[720px] mx-auto min-h-screen">
+  <section class="mb-stack-lg">
+    <span class="text-xs uppercase tracking-widest text-secondary block mb-2">Curated Thoughts</span>
+    <h2 class="font-h1 text-[48px] leading-tight text-primary mb-stack-sm">The Reading List</h2>
+    <p class="text-xl text-on-surface-variant max-w-prose">Reflections on design, philosophy, and the art of slowing down in a hyper-connected world.</p>
+    <div class="mt-6">
+      <a href="{{ url_for('post_new') }}" class="inline-flex items-center px-5 py-3 bg-primary text-white text-sm uppercase tracking-widest">새 글 쓰기</a>
+    </div>
+  </section>
+
+  <div class="space-y-10">
+    {% if posts %}
+      {% for post in posts %}
+      <article class="group">
+        <a href="{{ url_for('post_detail', post_id=post['id']) }}" class="block">
+          <div class="flex items-center gap-3 mb-2 text-xs uppercase tracking-widest text-secondary">
+            <span>{{ post['created_at'] }}</span>
+            <span class="w-1 h-1 bg-outline rounded-full"></span>
+            <span>Essay</span>
+          </div>
+          <h3 class="font-h3 text-3xl text-primary group-hover:text-secondary transition-colors mb-3">{{ post['title'] }}</h3>
+          <p class="text-base text-on-surface-variant mb-3">{{ post['content'][:120] }}{% if post['content']|length > 120 %}...{% endif %}</p>
+          <div class="flex items-center text-primary font-medium">
+            <span class="text-xs uppercase tracking-widest">Read Essay</span>
+            <span class="material-symbols-outlined text-sm ml-1">arrow_forward</span>
+          </div>
+        </a>
+        <div class="mt-8 border-b border-secondary-container opacity-50"></div>
+      </article>
+      {% endfor %}
+    {% else %}
+      <p class="text-on-surface-variant">아직 작성된 글이 없습니다. 첫 글을 작성해보세요.</p>
+    {% endif %}
+  </div>
+</main>
+</body>
+</html>
