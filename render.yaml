@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: day4-flask
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.10
+      - key: DB_PATH
+        value: /var/data/board.db
+    disk:
+      name: day4-flask-data
+      mountPath: /var/data
+      sizeGB: 1

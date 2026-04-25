@@ -1,3 +1,5 @@
+import os
+
 from flask import Flask, abort, redirect, render_template, request, url_for
 
 from db import (
@@ -10,6 +12,7 @@ from db import (
 )
 
 app = Flask(__name__)
+app.config["DB_PATH"] = os.getenv("DB_PATH", "board.db")
 
 
 @app.route("/")
