@@ -61,6 +61,26 @@
     </div>
   </section>
 
+  <form action="{{ url_for('posts_list') }}" method="get" class="mb-8 flex items-center gap-3">
+    <input
+      type="text"
+      name="q"
+      value="{{ q }}"
+      placeholder="검색어를 입력하세요"
+      class="flex-1 border border-outline bg-surface-container-low px-4 py-2 text-sm text-primary focus:border-primary focus:ring-0"
+    />
+    <select
+      name="sort"
+      onchange="this.form.submit()"
+      class="border border-outline bg-surface-container-low px-3 py-2 text-sm text-primary focus:border-primary focus:ring-0"
+    >
+      <option value="latest" {% if sort == 'latest' %}selected{% endif %}>최신순</option>
+      <option value="oldest" {% if sort == 'oldest' %}selected{% endif %}>오래된순</option>
+      <option value="title" {% if sort == 'title' %}selected{% endif %}>제목순 (가나다)</option>
+    </select>
+    <button type="submit" class="px-4 py-2 bg-primary text-white text-sm">🔍 검색</button>
+  </form>
+
   <div class="space-y-10">
     {% if posts %}
       {% for post in posts %}
@@ -82,7 +102,23 @@
       </article>
       {% endfor %}
     {% else %}
-      <p class="text-on-surface-variant">아직 작성된 글이 없습니다. 첫 글을 작성해보세요.</p>
+      <p class="text-on-surface-variant">검색 결과가 없습니다</p>
+    {% endif %}
+  </div>
+
+  <div class="mt-12 flex items-center justify-center gap-6 text-sm">
+    {% if has_prev %}
+      <a href="{{ url_for('posts_list', page=page-1, q=q, sort=sort) }}" class="text-primary hover:text-secondary">[이전]</a>
+    {% else %}
+      <span class="text-outline opacity-50 cursor-not-allowed">[이전]</span>
+    {% endif %}
+
+    <span class="text-on-surface-variant">{{ page }} / {{ total_pages }}</span>
+
+    {% if has_next %}
+      <a href="{{ url_for('posts_list', page=page+1, q=q, sort=sort) }}" class="text-primary hover:text-secondary">[다음]</a>
+    {% else %}
+      <span class="text-outline opacity-50 cursor-not-allowed">[다음]</span>
     {% endif %}
   </div>
 </main>

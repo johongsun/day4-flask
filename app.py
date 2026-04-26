@@ -7,6 +7,7 @@ from db import (
     delete_post,
     get_post,
     get_posts,
+    get_posts_count,
     init_db as db_init_db,
     update_post,
 )
@@ -22,8 +23,34 @@ def home():
 
 @app.route("/posts")
 def posts_list():
-    posts = get_posts(app.config.get("DB_PATH"))
-    return render_template("posts/list.html", posts=posts)
+    per_page = 10
+    page = request.args.get("page", default=1, type=int)
+    q = request.args.get("q", "").strip()
+    sort = request.args.get("sort", "latest").strip()
+    allowed_sorts = {"latest", "oldest", "title"}
+    if sort not in allowed_sorts:
+        sort = "latest"
+    if page is None or page < 1:
+        page = 1
+
+    total_posts = get_posts_count(q=q, db_path=app.config.get("DB_PATH"))
+    total_pages = (total_posts + per_page - 1) // per_page
+    if total_pages == 0:
+        total_pages = 1
+    if page > total_pages:
+        page = total_pages
+
+    posts = get_posts(page=page, per_page=per_page, q=q, sort=sort, db_path=app.config.get("DB_PATH"))
+    return render_template(
+        "posts/list.html",
+        posts=posts,
+        page=page,
+        total_pages=total_pages,
+        has_prev=page > 1,
+        has_next=page < total_pages,
+        q=q,
+        sort=sort,
+    )
 
 
 @app.route("/posts/new")
